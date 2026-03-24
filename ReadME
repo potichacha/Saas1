@@ -1,0 +1,155 @@
+# 🏠 Gestion Locative AI
+
+> Automatisez vos quittances, relances et déclaration fiscale en 2 minutes.
+
+[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-green)](https://supabase.com)
+[![Stripe](https://img.shields.io/badge/Stripe-Payments-blue)](https://stripe.com)
+[![License](https://img.shields.io/badge/License-Private-red)]()
+
+---
+
+## Le produit
+
+Gestion Locative AI est un SaaS pour les propriétaires bailleurs particuliers qui en ont marre de gérer leurs biens avec Excel et Gmail.
+
+Le propriétaire renseigne son bien et ses locataires une seule fois. Ensuite :
+- Les quittances partent automatiquement chaque mois
+- Les retards déclenchent des relances graduelles
+- En janvier, l'IA pré-remplit la déclaration fiscale 2044
+
+---
+
+## Stack technique
+
+| Rôle | Outil |
+|---|---|
+| Frontend | Next.js 14 + shadcn/ui + Tailwind CSS |
+| Base de données | Supabase (PostgreSQL + Auth + Storage + Realtime) |
+| PDF | pdf-lib |
+| Emails | Resend |
+| Paiement | Stripe |
+| IA | Claude Sonnet 4.6 (Anthropic) |
+| Data immo | API DVF (gratuite) |
+| Déploiement | Vercel |
+| Analytics | Plausible |
+| Error tracking | Sentry |
+
+---
+
+## Structure du projet
+```
+/
+├── app/                    # Pages et layouts (Dev Front)
+│   ├── (auth)/             # Pages publiques (login, onboarding)
+│   ├── (dashboard)/        # Pages protégées (dashboard)
+│   └── api/                # Routes API (Dev Back)
+├── components/             # Composants React réutilisables (Dev Front)
+│   ├── ui/                 # Composants shadcn/ui
+│   └── shared/             # Composants métier partagés
+├── lib/                    # Logique métier (Dev Back)
+│   ├── supabase/           # Client Supabase + helpers
+│   ├── stripe/             # Intégration Stripe
+│   ├── resend/             # Templates emails
+│   ├── pdf/                # Génération PDF
+│   └── ai/                 # Pipeline Claude Sonnet 4.6
+├── jobs/                   # Cron jobs (Dev Back)
+│   ├── generate-receipts.ts
+│   └── send-reminders.ts
+├── types/                  # Types TypeScript partagés
+│   └── supabase.ts         # Types auto-générés Supabase
+├── CLAUDE.md               # Contexte Claude Code
+├── CONTRIBUTING.md         # Guide de contribution
+└── .env.example            # Variables d'environnement (template)
+```
+
+---
+
+## Installation
+
+### Prérequis
+- Node.js 18+
+- npm ou pnpm
+- Compte Supabase
+- Compte Stripe
+- Compte Resend
+- Clé API Anthropic
+
+### Setup local
+```bash
+# 1. Cloner le repo
+git clone https://github.com/potichacha/Saas1.git
+cd Saas1
+
+# 2. Installer les dépendances
+npm install
+
+# 3. Copier les variables d'environnement
+cp .env.example .env.local
+
+# 4. Remplir les variables dans .env.local
+
+# 5. Lancer en développement
+npm run dev
+```
+
+Ouvrir [http://localhost:3000](http://localhost:3000)
+
+---
+
+## Variables d'environnement
+
+Copier `.env.example` en `.env.local` et remplir toutes les valeurs.
+
+Voir `.env.example` pour la liste complète.
+
+---
+
+## Workflow de développement
+```bash
+# Toujours partir de develop
+git checkout develop
+git pull origin develop
+
+# Créer une branche pour son issue
+git checkout -b feature/BACK-01-supabase-schema
+
+# Commiter régulièrement
+git commit -m "[BACK-01] Initialiser le schéma Supabase"
+
+# Pusher et ouvrir une PR vers develop
+git push origin feature/BACK-01-supabase-schema
+```
+
+**Règles :**
+- Ne jamais pusher directement sur `main` ou `develop`
+- Une issue = une branche = une PR
+- `main` = production uniquement
+
+---
+
+## Équipe
+
+| Rôle | Responsabilité |
+|---|---|
+| ⚙️ Dev Back | Supabase, API, cron jobs, PDF, emails, Stripe, IA |
+| 🎨 Dev Front | Next.js, shadcn/ui, dashboard, landing page |
+
+---
+
+## Modèle économique
+
+| Plan | Prix | Contenu |
+|---|---|---|
+| Gratuit | 0€ | 1 bien, quittances manuelles |
+| Premium | 15€/bien/mois | Tout automatique + IA fiscale + relances |
+
+---
+
+## Roadmap
+
+- [x] Setup repo et infrastructure
+- [ ] Sprint 1 — Infrastructure & Auth (J1-J2)
+- [ ] Sprint 2 — Moteur de gestion (J3-J5)
+- [ ] Sprint 3 — IA & valeur différenciante (J6-J7)
+- [ ] Sprint 4 — Monétisation & lancement (J8-J10)
